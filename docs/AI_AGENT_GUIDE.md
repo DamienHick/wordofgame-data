@@ -5,8 +5,12 @@ This concise specification is written for AI coding agents (Antigravity, Cursor,
 ---
 
 ## 1. Repository Purpose & Strict Non-Goals
-- **What this is**: Per-locale, cold-compiled game dictionaries separated by gameplay purpose (`<locale>/discovery.json` vs `<locale>/verify.txt`), plus a translated theme dictionary (`<locale>/categories.json`) and an Offline-First GDPR-safe feedback SDK (`sdk/`).
-- **What this is NOT**: A bilingual translation dictionary. **There is zero word-to-word translation mapping across languages.** Never attempt to join `fr-FR` and `en-US` words by index, slug, or meaning.
+- **What this is**: Per-locale, cold-compiled game dictionaries separated by gameplay purpose:
+  1. `<locale>/discovery.json` (common-word lemmas for clue games),
+  2. `<locale>/proper-nouns.json` (real, fictional & mythological persons qualified by age, local popularity, era, aliases, and 5 game weights),
+  3. `<locale>/verify.txt` (exhaustive inflected orthographic set for Scrabble/Boggle, **strictly free of proper nouns**),
+  4. `<locale>/categories.json` (unified translated 24-category map) + Offline-First GDPR-safe feedback SDK (`sdk/`).
+- **What this is NOT**: A bilingual translation dictionary. **There is zero word-to-word or person-to-person translation mapping across languages.** Never attempt to join `fr-FR`, `fr-BE`, and `en-US` entries by index, slug, or meaning.
 
 ---
 
@@ -14,51 +18,61 @@ This concise specification is written for AI coding agents (Antigravity, Cursor,
 
 | Gameplay Mechanic | File to Fetch | Format & Lookup Complexity |
 | :--- | :--- | :--- |
-| **Drawing, Mime, Hangman, Definition, Kids Quiz** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/discovery.json` | JSON array of `PublicCompactDiscoveryEntry` (lemmas only, qualified by `age_min`/`age_max`, `categories`, `concreteness`, `game_weights`). |
-| **Scrabble, Boggle, Wordle, Crossword Spelling Check** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/verify.txt` | Newline-delimited UTF-8 **NFC** lowercase words (includes lemmas + conjugated verbs + noun plurals + adjective agreements). Load into `new Set()` for `O(1)` checks. |
-| **Category Menu Labels** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/categories.json` | JSON map `{ "cat:animals": "Animaux", ... }`. |
+| **Common-Word Clue Games (Drawing, Mime, Hangman, Definitions)** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/discovery.json` | JSON array of `PublicCompactDiscoveryEntry` (common lemmas only, `age_min`/`age_max`, `concreteness`, 4 `game_weights`). |
+| **Person / Character Games (*Time's Up*, *Who Am I? / Hedbanz*, Celebrity Mime, Trivia, Proper-Noun Hangman)** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/proper-nouns.json` | JSON array of `PublicCompactProperNounEntry` (`entity_kind: "person"`, `reality_kind: "real" \| "fictional" \| "mythological"`, `era`, `aliases`, `popularity`, 5 `game_weights` incl. `deduction`). |
+| **Scrabble, Boggle, Wordle, Crossword Spelling Check** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/verify.txt` | Newline-delimited UTF-8 **NFC** lowercase common words (lemmas + conjugated verbs + plurals + adjective agreements; **0 proper nouns**). Load into `new Set()` for `O(1)` checks. |
+| **Unified Category Menu Labels (24 themes)** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/<locale>/categories.json` | JSON map `{ "cat:animals": "Animaux", "cat:fiction_comics_anim": "BD, Dessins Animés & Héros", ... }`. |
 | **Version & SHA-256 Cache Integrity** | `https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/release.json` | `PublicReleaseManifest` (`release_id`, `checksums["<locale>/<file>"]`). |
 
 ---
 
-## 3. Five Mandatory Rules (Zero-Bug Implementation)
+## 3. Six Mandatory Rules (Zero-Bug Implementation)
 
-1. **No Inflection Pollution**: Never expose `<locale>/verify.txt` to a random word picker for clue games.
-2. **Unicode NFC Normalization**: Accented words in `verify.txt` are normalized to **Unicode NFC** lowercase. Always normalize player keyboard input via `input.normalize("NFC").trim().toLocaleLowerCase(locale.split("-")[0])`, or use `createFastWordVerifier` from `sdk/lexicon-client.ts`.
-3. **SHA-256 Cache Verification**: When caching dictionaries in IndexedDB / localStorage / filesystem, compare the WebCrypto SHA-256 hash of downloaded bytes against `release.json -> checksums["<locale>/discovery.json"]`.
-4. **Offline-First Citizen Feedback (Zero Network Errors)**:
-   - Generate `device_salt` (32 random bytes hex) once per device and keep it **strictly local** (never send `device_salt` over HTTP).
-   - Compute `player_token = HMAC_SHA256(device_salt, word_id + release_id)`.
-   - Use `submitOrQueueCitizenSignal` from `sdk/feedback-client.ts`: if the host game has not configured an `endpointUrl` yet, it queues/returns the valid payload locally **without throwing network errors**.
-5. **License Attribution (`CC-BY-SA 4.0`)**: Include an attribution line in the game's Credits/About screen crediting `WordOfGame (DamienHick/wordofgame-data)` and `manifest.source_ids`.
+1. **No Cross-Pollution**: Never draw clue prompts from `<locale>/verify.txt`, and never inject `<locale>/proper-nouns.json` into Scrabble/Boggle verification.
+2. **Popularity & Hangman Safety on Proper Nouns**:
+   - Filter `proper-nouns.json` with `minPopularity: 0.80` for casual family/party sessions, or `minPopularity: 0.40` for encyclopedic trivia.
+   - Names containing digits, initials/dots, or >3 words (e.g. `"R2-D2"`, `"J. R. R. Tolkien"`) carry `game_weights.hangman === 0`; always filter by `gameMode: "hangman"` for letter-guessing games.
+   - Validate typed/spoken player guesses with `matchesProperNounAnswer(entry, guess, locale)` so short names in `aliases` (e.g. `"Einstein"` for `"Albert Einstein"`) are accepted.
+3. **Unicode NFC Normalization**: Accented words in `verify.txt` are normalized to **Unicode NFC** lowercase. Use `createFastWordVerifier` from `sdk/lexicon-client.ts`.
+4. **SHA-256 Cache Verification**: Compare the WebCrypto SHA-256 hash of downloaded bytes against `release.json -> checksums["<locale>/<file>"]`.
+5. **Offline-First Citizen Feedback (Zero Network Errors)**:
+   - Keep `device_salt` **strictly local**; compute `player_token = HMAC_SHA256(device_salt, word_id + release_id)` (works identically for `fr:nom:trottinette` and `fr:person:marie_curie`).
+   - Use `submitOrQueueCitizenSignal` from `sdk/feedback-client.ts`.
+6. **License Attribution (`CC-BY-SA 4.0`)**: Credit `WordOfGame (DamienHick/wordofgame-data)` and `manifest.source_ids` in the game's Credits/About screen.
 
 ---
 
 ## 4. Recommended Drop-In TypeScript Integration (Web / PWA / Node)
-
-Copy `sdk/types.d.ts`, `sdk/lexicon-client.ts`, and `sdk/feedback-client.ts` (MIT License) into your game project:
 
 ```ts
 import {
   DEFAULT_RAW_BASE_URL,
   createFastWordVerifier,
   fetchAndVerifyTextArtifact,
+  matchesProperNounAnswer,
   pickRandomDiscoveryWord,
+  pickRandomProperNoun,
 } from "./sdk/lexicon-client";
-import type { PublicCompactDiscoveryEntry, PublicReleaseManifest } from "./sdk/types";
+import type {
+  PublicCompactDiscoveryEntry,
+  PublicCompactProperNounEntry,
+  PublicReleaseManifest,
+} from "./sdk/types";
 
 export async function loadLocaleGameLexicon(locale: string) {
   const manifestRes = await fetch(`${DEFAULT_RAW_BASE_URL}/release.json`);
   const manifest = (await manifestRes.json()) as PublicReleaseManifest;
 
-  const [categoriesJson, discoveryJson, verifyTxt] = await Promise.all([
+  const [categoriesJson, discoveryJson, properNounsJson, verifyTxt] = await Promise.all([
     fetchAndVerifyTextArtifact(manifest, `${locale}/categories.json`),
     fetchAndVerifyTextArtifact(manifest, `${locale}/discovery.json`),
+    fetchAndVerifyTextArtifact(manifest, `${locale}/proper-nouns.json`),
     fetchAndVerifyTextArtifact(manifest, `${locale}/verify.txt`),
   ]);
 
   const categories = JSON.parse(categoriesJson) as Record<string, string>;
   const discoveryEntries = JSON.parse(discoveryJson) as PublicCompactDiscoveryEntry[];
+  const properNouns = JSON.parse(properNounsJson) as PublicCompactProperNounEntry[];
   const isValidWord = createFastWordVerifier(verifyTxt, locale);
 
   return {
@@ -67,6 +81,13 @@ export async function loadLocaleGameLexicon(locale: string) {
     isValidWord,
     pickWordForRound: (age: number, gameMode: "draw" | "mime" | "hangman" | "definition") =>
       pickRandomDiscoveryWord(discoveryEntries, { age, gameMode, minGameWeight: 0.7 }),
+    pickPersonForRound: (
+      age: number,
+      gameMode: "draw" | "mime" | "hangman" | "definition" | "deduction",
+      minPopularity = 0.8,
+    ) => pickRandomProperNoun(properNouns, { age, gameMode, minPopularity, minGameWeight: 0.7 }),
+    checkPersonGuess: (entry: PublicCompactProperNounEntry, guess: string) =>
+      matchesProperNounAnswer(entry, guess, locale),
   };
 }
 ```

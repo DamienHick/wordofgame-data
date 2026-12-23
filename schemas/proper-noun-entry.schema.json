@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DamienHick/wordofgame-data/schemas/proper-noun-entry.schema.json",
+  "title": "WordOfGame Compact Public Proper Noun Entry (Persons: Real, Fictional & Mythological)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "word_id",
+    "surface_form",
+    "entity_kind",
+    "reality_kind",
+    "era",
+    "primary_category",
+    "categories",
+    "age_min",
+    "age_max",
+    "school_level",
+    "popularity",
+    "orthography_difficulty",
+    "game_weights",
+    "source_id"
+  ],
+  "properties": {
+    "word_id": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}:[a-z]+:.+$"
+    },
+    "surface_form": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "entity_kind": {
+      "enum": [
+        "person"
+      ]
+    },
+    "reality_kind": {
+      "enum": [
+        "real",
+        "fictional",
+        "mythological"
+      ]
+    },
+    "era": {
+      "enum": [
+        "ancient",
+        "historical",
+        "contemporary"
+      ]
+    },
+    "primary_category": {
+      "type": "string",
+      "pattern": "^cat:[a-z0-9_]+$"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "weight"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^cat:[a-z0-9_]+$"
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "age_min": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 99
+    },
+    "age_max": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 99
+    },
+    "school_level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "popularity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "orthography_difficulty": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "game_weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draw",
+        "mime",
+        "hangman",
+        "definition",
+        "deduction"
+      ],
+      "properties": {
+        "draw": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mime": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hangman": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "definition": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "deduction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

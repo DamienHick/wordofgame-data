@@ -1,5 +1,5 @@
-name: "Propose a Word or Regionalism"
-description: "Suggest a new discovery word or regional BCP 47 entry (e.g. fr-FR, fr-BE, fr-CA, en-US)"
+name: "Propose a Word, Proper Noun, or Regionalism"
+description: "Suggest a new discovery word, real/fictional person, or regional BCP 47 entry (e.g. fr-FR, fr-BE, fr-CA, en-US)"
 labels: ["lexical-proposal"]
 body:
   - type: input
@@ -12,28 +12,28 @@ body:
   - type: input
     id: surface_form
     attributes:
-      label: "Word (Canonical Lemma)"
-      placeholder: "trottinette"
+      label: "Word or Person Name"
+      placeholder: "trottinette / Marie Curie / Astérix"
     validations:
       required: true
   - type: dropdown
     id: part_of_speech
     attributes:
-      label: "Part of Speech"
-      options: ["nom", "verbe", "adj", "adv"]
+      label: "Entry Type"
+      options: ["nom", "verbe", "adj", "adv", "person (real)", "person (fictional)", "person (mythological)"]
     validations:
       required: true
   - type: input
     id: age_range
     attributes:
       label: "Suggested Age Range & Category"
-      placeholder: "6-12, cat:vehicles"
+      placeholder: "6-12, cat:vehicles or 9-99, cat:science_explorers"
     validations:
       required: true
   - type: textarea
     id: open_source_ref
     attributes:
-      label: "Open Dictionary Reference (No copyrighted proprietary sources)"
-      placeholder: "Link to Wiktionary / Morphalou / WordNet attestation"
+      label: "Open Reference (Wiktionary / WordNet / Wikidata CC0 — no copyrighted proprietary sources)"
+      placeholder: "Link to Wiktionary / WordNet / Wikidata Q-ID"
     validations:
       required: true

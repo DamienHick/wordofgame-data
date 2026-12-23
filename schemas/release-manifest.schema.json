@@ -82,7 +82,8 @@
           "discovery_count",
           "verify_only_count",
           "total_entries",
-          "unique_surface_forms"
+          "unique_surface_forms",
+          "proper_nouns_count"
         ],
         "properties": {
           "language": {
@@ -101,6 +102,10 @@
             "minimum": 0
           },
           "unique_surface_forms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "proper_nouns_count": {
             "type": "integer",
             "minimum": 0
           }

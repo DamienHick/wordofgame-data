@@ -1,10 +1,16 @@
 /**
  * WordOfGame Open Datasets — Public TypeScript Definitions (MIT License)
- * Auto-generated and 100% synchronized with `latest/<locale>/discovery.json` & `latest/release.json`.
+ * Auto-generated and 100% synchronized with `latest/<locale>/{discovery,proper-nouns}.json` & `latest/release.json`.
  */
 
 export type PartOfSpeech = "nom" | "verbe" | "adj" | "adv" | "interj" | "expr";
 export type GameMode = "draw" | "mime" | "hangman" | "definition";
+
+export type ProperNounEntityKind = "person";
+export type ProperNounRealityKind = "real" | "fictional" | "mythological";
+export type ProperNounEra = "ancient" | "historical" | "contemporary";
+export type ProperNounGameMode = "draw" | "mime" | "hangman" | "definition" | "deduction";
+
 export type CitizenSignalType =
   | "UNKNOWN_WORD"
   | "TOO_HARD"
@@ -24,6 +30,14 @@ export interface GameWeights {
   readonly definition: number;
 }
 
+export interface ProperNounGameWeights {
+  readonly draw: number;
+  readonly mime: number;
+  readonly hangman: number;
+  readonly definition: number;
+  readonly deduction: number;
+}
+
 export interface PublicCompactDiscoveryEntry {
   readonly word_id: string;
   readonly surface_form: string;
@@ -39,12 +53,31 @@ export interface PublicCompactDiscoveryEntry {
   readonly source_id: string;
 }
 
+export interface PublicCompactProperNounEntry {
+  readonly word_id: string;
+  readonly surface_form: string;
+  readonly aliases?: readonly string[];
+  readonly entity_kind: ProperNounEntityKind;
+  readonly reality_kind: ProperNounRealityKind;
+  readonly era: ProperNounEra;
+  readonly primary_category: string;
+  readonly categories: readonly CategoryWeight[];
+  readonly age_min: number;
+  readonly age_max: number;
+  readonly school_level: string;
+  readonly popularity: number;
+  readonly orthography_difficulty: number;
+  readonly game_weights: ProperNounGameWeights;
+  readonly source_id: string;
+}
+
 export interface ReleaseLocaleStats {
   readonly language: string;
   readonly discovery_count: number;
   readonly verify_only_count: number;
   readonly total_entries: number;
   readonly unique_surface_forms: number;
+  readonly proper_nouns_count: number;
 }
 
 export interface PublicReleaseManifest {
@@ -69,6 +102,19 @@ export interface DiscoveryFilterOptions {
   readonly gameMode?: GameMode;
   readonly minGameWeight?: number;
   readonly minConcreteness?: number;
+  readonly maxOrthographyDifficulty?: number;
+}
+
+export interface ProperNounFilterOptions {
+  readonly age?: number;
+  readonly entityKind?: ProperNounEntityKind;
+  readonly realityKind?: ProperNounRealityKind;
+  readonly era?: ProperNounEra;
+  readonly categoryId?: string;
+  readonly minCategoryWeight?: number;
+  readonly gameMode?: ProperNounGameMode;
+  readonly minGameWeight?: number;
+  readonly minPopularity?: number;
   readonly maxOrthographyDifficulty?: number;
 }
 

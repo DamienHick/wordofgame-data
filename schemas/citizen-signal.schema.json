@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DamienHick/wordofgame-data/schemas/citizen-signal.schema.json",
+  "title": "WordOfGame Zero-PII Citizen Signal Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_id",
+    "language",
+    "locale",
+    "word_id",
+    "signal_type",
+    "player_token"
+  ],
+  "properties": {
+    "release_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))$"
+    },
+    "word_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "signal_type": {
+      "enum": [
+        "UNKNOWN_WORD",
+        "TOO_HARD",
+        "TOO_EASY",
+        "INAPPROPRIATE",
+        "TYPO"
+      ]
+    },
+    "player_token": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

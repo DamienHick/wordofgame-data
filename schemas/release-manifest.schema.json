@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DamienHick/wordofgame-data/schemas/release-manifest.schema.json",
+  "title": "WordOfGame Public Release Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_id",
+    "created_at",
+    "repository",
+    "default_locale",
+    "languages_included",
+    "locales_included",
+    "source_ids",
+    "data_license",
+    "sdk_license",
+    "checksums",
+    "release_asset_checksums",
+    "stats_by_locale"
+  ],
+  "properties": {
+    "release_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "default_locale": {
+      "type": "string"
+    },
+    "languages_included": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "locales_included": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_license": {
+      "const": "CC-BY-SA-4.0"
+    },
+    "sdk_license": {
+      "const": "MIT"
+    },
+    "checksums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "release_asset_checksums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "stats_by_locale": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "language",
+          "discovery_count",
+          "verify_only_count",
+          "total_entries",
+          "unique_surface_forms"
+        ],
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "discovery_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verify_only_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_entries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unique_surface_forms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+name: "Propose a Word or Regionalism"
+description: "Suggest a new discovery word or regional BCP 47 entry (e.g. fr-FR, fr-BE, fr-CA, en-US)"
+labels: ["lexical-proposal"]
+body:
+  - type: input
+    id: locale
+    attributes:
+      label: "BCP 47 Locale"
+      placeholder: "fr-FR, fr-BE, en-US..."
+    validations:
+      required: true
+  - type: input
+    id: surface_form
+    attributes:
+      label: "Word (Canonical Lemma)"
+      placeholder: "trottinette"
+    validations:
+      required: true
+  - type: dropdown
+    id: part_of_speech
+    attributes:
+      label: "Part of Speech"
+      options: ["nom", "verbe", "adj", "adv"]
+    validations:
+      required: true
+  - type: input
+    id: age_range
+    attributes:
+      label: "Suggested Age Range & Category"
+      placeholder: "6-12, cat:vehicles"
+    validations:
+      required: true
+  - type: textarea
+    id: open_source_ref
+    attributes:
+      label: "Open Dictionary Reference (No copyrighted proprietary sources)"
+      placeholder: "Link to Wiktionary / Morphalou / WordNet attestation"
+    validations:
+      required: true

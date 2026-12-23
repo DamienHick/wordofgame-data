@@ -1,0 +1,24 @@
+name: "Report a Lexical or Inflection Error"
+description: "Report an inappropriate age rating, missing plural/conjugation, or typo"
+labels: ["lexical-bug"]
+body:
+  - type: input
+    id: release_id
+    attributes:
+      label: "Release ID (from release.json)"
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+  - type: input
+    id: word_id
+    attributes:
+      label: "Locale & word_id (or surface word)"
+      placeholder: "fr-FR / fr:nom:trottinette"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "What is wrong and what is the expected correction?"
+    validations:
+      required: true

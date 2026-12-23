@@ -1,0 +1,30 @@
+================================================================================
+PART 1 — LEXICAL DATASETS LICENSE (`latest/` & GitHub Release Data Assets)
+Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA 4.0)
+================================================================================
+
+The compiled lexical datasets, inflection lists, and translated taxonomies
+published in this repository are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+You are free to share and adapt these datasets for any purpose, even
+commercially (including embedding them in free or commercial games), under the
+following terms:
+- Attribution: Credit "WordOfGame (wordofgame-data)" and the upstream open
+  lexical sources listed in `release.json` (`source_ids`).
+- ShareAlike: If you redistribute a modified version of the dictionary dataset
+  itself, distribute your contributions under CC-BY-SA 4.0.
+
+================================================================================
+PART 2 — CLIENT SDK, SCHEMAS & AI SKILL LICENSE (`sdk/`, `skills/`, `schemas/`)
+MIT License
+================================================================================
+
+Copyright (c) 2026 Damien Hick — WordOfGame
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the files inside `sdk/`, `skills/`, and `schemas/` to deal in the Software
+without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, subject to the standard MIT License conditions.

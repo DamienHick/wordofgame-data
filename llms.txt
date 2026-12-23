@@ -1,0 +1,36 @@
+# WordOfGame Open Lexical Datasets (DamienHick/wordofgame-data)
+
+> Free, SHA-256 sealed, locale-partitioned dictionaries for word & clue games (en-US, fr-BE, fr-FR).
+> Current Release: v0.1.0 | Data License: CC-BY-SA-4.0 | SDK License: MIT.
+> IMPORTANT: Each locale is 100% autonomous. There is NO cross-language word-to-word translation mapping.
+
+## Canonical Endpoints (Direct Raw Fetch)
+- Global Release Manifest (SHA-256 checksums & stats): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/release.json
+- [en-US] Translated Categories Map: https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/en-US/categories.json
+- [en-US] Compact Discovery Lemmas (Clue games): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/en-US/discovery.json
+- [en-US] Orthographic Verification List (Scrabble/Boggle, 1 word/line NFC): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/en-US/verify.txt
+- [fr-BE] Translated Categories Map: https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/fr-BE/categories.json
+- [fr-BE] Compact Discovery Lemmas (Clue games): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/fr-BE/discovery.json
+- [fr-BE] Orthographic Verification List (Scrabble/Boggle, 1 word/line NFC): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/fr-BE/verify.txt
+- [fr-FR] Translated Categories Map: https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/fr-FR/categories.json
+- [fr-FR] Compact Discovery Lemmas (Clue games): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/fr-FR/discovery.json
+- [fr-FR] Orthographic Verification List (Scrabble/Boggle, 1 word/line NFC): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest/fr-FR/verify.txt
+
+## AI & Developer Documentation
+- AI Agent Integration Rules: https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/docs/AI_AGENT_GUIDE.md
+- Installable Agent Skill: https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/skills/wordofgame-consumer/SKILL.md
+- Human Guide (FR): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/docs/fr/GUIDE_HUMAIN.md
+- Human Guide (EN): https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/docs/en/HUMAN_GUIDE.md
+
+## Formal Schemas & Zero-Dependency MIT SDK
+- TypeScript Definitions: sdk/types.d.ts
+- Lexicon Loader & Verifier (WebCrypto SHA-256 + NFC + O(1) Set): sdk/lexicon-client.ts
+- Offline-First GDPR Citizen Feedback HMAC Helper: sdk/feedback-client.ts
+- JSON Schemas (Draft 2020-12): schemas/release-manifest.schema.json, schemas/discovery-entry.schema.json, schemas/citizen-signal.schema.json
+
+## 5 Non-Negotiable Consumer Invariants for AI Coding Agents
+1. NEVER pick random clue/kids words from `<locale>/verify.txt`: it contains conjugated verbs and plurals. Always draw from `<locale>/discovery.json`.
+2. ALWAYS normalize user input with `word.normalize("NFC").trim().toLocaleLowerCase(lang)` before checking membership in `<locale>/verify.txt`.
+3. ALWAYS verify artifact SHA-256 against `latest/release.json` `checksums["<locale>/<file>"]` when caching offline.
+4. NEVER attempt cross-language word translation with these files: locales share theme IDs (`cat:*`), never word translation keys.
+5. NEVER transmit `device_salt` or PII in citizen feedback; compute `player_token = HMAC_SHA256(device_salt, word_id + release_id)` locally and keep `submitOrQueueCitizenSignal` Offline-First when no `endpointUrl` is configured.

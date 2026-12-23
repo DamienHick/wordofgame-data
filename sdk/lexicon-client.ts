@@ -15,6 +15,7 @@ import type {
   PublicCompactDiscoveryEntry,
   PublicCompactProperNounEntry,
   PublicReleaseManifest,
+  WordVerifierOptions,
 } from "./types.d.ts";
 
 export const DEFAULT_RAW_BASE_URL = "https://raw.githubusercontent.com/DamienHick/wordofgame-data/main/latest";
@@ -37,6 +38,18 @@ export async function computeSha256Hex(textOrBytes: string | Uint8Array): Promis
 export function normalizeLookupWord(word: string, locale: string): string {
   const lang = locale.split("-")[0] || "fr";
   return word.normalize("NFC").trim().toLocaleLowerCase(lang);
+}
+
+export function foldAccentsAndLigatures(word: string, locale: string = "fr-FR"): string {
+  const lang = locale.split("-")[0] || "fr";
+  return word
+    .normalize("NFC")
+    .trim()
+    .toLocaleLowerCase(lang)
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "");
 }
 
 export function normalizeProperNounGuess(input: string, locale: string = "fr-FR"): string {
@@ -162,16 +175,22 @@ export function matchesProperNounAnswer(
 export function createFastWordVerifier(
   verifyTxtContent: string,
   locale: string,
+  options: WordVerifierOptions = {},
 ): (candidateWord: string) => boolean {
+  const strictAccents = options.strictAccents === true;
   const validSet = new Set<string>();
   for (const line of verifyTxtContent.split("\n")) {
     const trimmed = line.trim();
     if (trimmed.length > 0) {
-      validSet.add(trimmed.normalize("NFC"));
+      validSet.add(
+        strictAccents ? trimmed.normalize("NFC") : foldAccentsAndLigatures(trimmed, locale),
+      );
     }
   }
   return (candidateWord: string): boolean => {
-    const norm = normalizeLookupWord(candidateWord, locale);
+    const norm = strictAccents
+      ? normalizeLookupWord(candidateWord, locale)
+      : foldAccentsAndLigatures(candidateWord, locale);
     return norm.length > 0 && validSet.has(norm);
   };
 }

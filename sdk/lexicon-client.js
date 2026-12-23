@@ -25,6 +25,18 @@ export function normalizeLookupWord(word, locale) {
   return String(word).normalize("NFC").trim().toLocaleLowerCase(lang);
 }
 
+export function foldAccentsAndLigatures(word, locale = "fr-FR") {
+  const lang = String(locale || "fr").split("-")[0] || "fr";
+  return String(word)
+    .normalize("NFC")
+    .trim()
+    .toLocaleLowerCase(lang)
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "");
+}
+
 export function normalizeProperNounGuess(input, locale = "fr-FR") {
   const lang = String(locale || "fr").split("-")[0] || "fr";
   return String(input)
@@ -127,16 +139,21 @@ export function matchesProperNounAnswer(entry, playerGuess, locale = "fr-FR") {
   return false;
 }
 
-export function createFastWordVerifier(verifyTxtContent, locale) {
+export function createFastWordVerifier(verifyTxtContent, locale, options = {}) {
+  const strictAccents = options.strictAccents === true;
   const validSet = new Set();
   for (const line of String(verifyTxtContent).split("\n")) {
     const trimmed = line.trim();
     if (trimmed.length > 0) {
-      validSet.add(trimmed.normalize("NFC"));
+      validSet.add(
+        strictAccents ? trimmed.normalize("NFC") : foldAccentsAndLigatures(trimmed, locale),
+      );
     }
   }
   return (candidateWord) => {
-    const norm = normalizeLookupWord(candidateWord, locale);
+    const norm = strictAccents
+      ? normalizeLookupWord(candidateWord, locale)
+      : foldAccentsAndLigatures(candidateWord, locale);
     return norm.length > 0 && validSet.has(norm);
   };
 }

@@ -33,7 +33,7 @@ This concise specification is written for AI coding agents (Antigravity, Cursor,
    - Filter `proper-nouns.json` with `minPopularity: 0.80` for casual family/party sessions, or `minPopularity: 0.40` for encyclopedic trivia.
    - Names containing digits, initials/dots, or >3 words (e.g. `"R2-D2"`, `"J. R. R. Tolkien"`) carry `game_weights.hangman === 0`; always filter by `gameMode: "hangman"` for letter-guessing games.
    - Validate typed/spoken player guesses with `matchesProperNounAnswer(entry, guess, locale)` so short names in `aliases` (e.g. `"Einstein"` for `"Albert Einstein"`) are accepted.
-3. **Unicode NFC Normalization**: Accented words in `verify.txt` are normalized to **Unicode NFC** lowercase. Use `createFastWordVerifier` from `sdk/lexicon-client.ts`.
+3. **Accent & Ligature Tolerance by Default**: `verify.txt` stores true accented UTF-8 NFC words (`râle`, `château`, `cœur`), pure alphabetic `2..25` letters (zero hyphens, zero apostrophes, zero proper nouns). `createFastWordVerifier(verifyTxt, locale)` folds accents & ligatures by default so `"rale"` and `"râle"` both match in `O(1)`; pass `{ strictAccents: true }` only for strict dictation games.
 4. **SHA-256 Cache Verification**: Compare the WebCrypto SHA-256 hash of downloaded bytes against `release.json -> checksums["<locale>/<file>"]`.
 5. **Offline-First Citizen Feedback (Zero Network Errors)**:
    - Keep `device_salt` **strictly local**; compute `player_token = HMAC_SHA256(device_salt, word_id + release_id)` (works identically for `fr:nom:trottinette` and `fr:person:marie_curie`).

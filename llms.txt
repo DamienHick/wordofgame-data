@@ -1,7 +1,7 @@
 # WordOfGame Open Lexical Datasets (DamienHick/wordofgame-data)
 
 > Free, SHA-256 sealed, locale-partitioned dictionaries for word, clue, and celebrity/character games (en-US, fr-BE, fr-FR).
-> Current Release: v0.2.0 | Data License: CC-BY-SA-4.0 | SDK License: MIT.
+> Current Release: v0.3.0 | Data License: CC-BY-SA-4.0 | SDK License: MIT.
 > IMPORTANT: Each locale is 100% autonomous. There is NO cross-language word-to-word translation mapping.
 
 ## Canonical Endpoints (Direct Raw Fetch)
@@ -35,6 +35,6 @@
 1. NEVER pick random clue/kids words from `<locale>/verify.txt`: it contains conjugated verbs and plurals. Draw common words from `<locale>/discovery.json` and famous people/characters from `<locale>/proper-nouns.json`.
 2. NEVER expect proper nouns in `<locale>/verify.txt`: proper nouns are strictly isolated in `<locale>/proper-nouns.json` so Scrabble/Boggle word checks remain 100% pure.
 3. For party games (*Time's Up*, *Hedbanz/Who Am I?*), filter `<locale>/proper-nouns.json` by `age` AND `minPopularity` (e.g. `>= 0.80` for family household icons, `>= 0.45` for trivia experts) and validate typed guesses via `matchesProperNounAnswer(entry, guess, locale)` (checks `surface_form` + `aliases`).
-4. ALWAYS normalize user input with `word.normalize("NFC").trim().toLocaleLowerCase(lang)` before checking membership in `<locale>/verify.txt`.
+4. ALWAYS use `createFastWordVerifier(verifyTxt, locale)` (or fold accents & ligatures `œ->oe`, `æ->ae`, strip diacritics) for A–Z grid games (Scrabble, Boggle, Motus, Wordle) so `"rale"` matches `"râle"` and `"coeur"` matches `"cœur"`; pass `{ strictAccents: true }` ONLY for strict dictation games.
 5. ALWAYS verify artifact SHA-256 against `latest/release.json` `checksums["<locale>/<file>"]` when caching offline, and NEVER attempt cross-language translation joins.
 6. NEVER transmit `device_salt` or PII in citizen feedback; compute `player_token = HMAC_SHA256(device_salt, word_id + release_id)` locally and keep `submitOrQueueCitizenSignal` Offline-First when no `endpointUrl` is configured.

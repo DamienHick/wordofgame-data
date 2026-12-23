@@ -118,6 +118,15 @@ export interface ProperNounFilterOptions {
   readonly maxOrthographyDifficulty?: number;
 }
 
+export interface WordVerifierOptions {
+  /**
+   * When false (the default for Scrabble / Boggle / Motus / Wordle A-Z grids),
+   * accents and ligatures are folded ("rale" matches "râle", "coeur" matches "cœur").
+   * Set true for strict spelling / dictation games requiring exact diacritics.
+   */
+  readonly strictAccents?: boolean;
+}
+
 export interface CitizenSignalPayload {
   readonly release_id: string;
   readonly language: string;

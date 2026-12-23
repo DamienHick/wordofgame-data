@@ -1,6 +1,6 @@
 {
-  "release_id": "v0.2.0",
-  "created_at": "2026-12-23T15:38:04.190Z",
+  "release_id": "v0.3.0",
+  "created_at": "2026-12-23T18:47:10.207Z",
   "repository": "https://github.com/DamienHick/wordofgame-data",
   "default_locale": "fr-FR",
   "languages_included": [
@@ -16,63 +16,65 @@
     "lexique_open:lexique383:cc-by-sa-4.0",
     "wikidata:cc0",
     "wiktionary:en:cc-by-sa-4.0",
+    "wiktionary:fr-be:cc-by-sa-4.0",
     "wiktionary:fr:cc-by-sa-4.0",
     "wordnet:oewn-2026:cc-by-4.0",
-    "wordofgame:curated:cc-by-sa-4.0"
+    "wordofgame:curated:cc-by-sa-4.0",
+    "words_cc0:letterpress-cc0-1.0"
   ],
   "data_license": "CC-BY-SA-4.0",
   "sdk_license": "MIT",
   "checksums": {
     "en-US/categories.json": "4c3ff009316434546287629765178750ccbea1c8cf7b1f8f6c565cd21e248526",
-    "en-US/discovery.json": "5e9b421cd4a18a0e2759410bc366353292eda49bb126af9a2111b146a5d673b1",
+    "en-US/discovery.json": "c778f83db1fa05362f924977a895f8f85dc8cbbaf0234a2a9497188a501bf166",
     "en-US/proper-nouns.json": "8c6e30ce942c6e6a12948e6610d9d75714d929fbd29543ff7a11cf2fa7fd2048",
-    "en-US/verify.txt": "525c427e2bff25b7640a7b7d9009d8b0cc8df1fd6060d9d3c65c52b2d9c50f2c",
+    "en-US/verify.txt": "52e564f1e63ca8af77ec57b60e40950133bbe5eae23695405438b59b36079084",
     "fr-BE/categories.json": "25092ef4b449bf41e5d1ec35b2954da4ab0e9d077b01181d5bfef0024acc33d6",
-    "fr-BE/discovery.json": "7442e0ea30018791a10a0284b4a0090876e4730fbfc8777c7318fd8797ddf95a",
+    "fr-BE/discovery.json": "ba4aeb4c17f2b0307905fcb4c3bb8ac60b98054ab7da2b08451e14e4919ae1ee",
     "fr-BE/proper-nouns.json": "d61f4c91c9cfcf1b3991647ca8979fc64125793f600b91e341ce9ac3119a9e0a",
-    "fr-BE/verify.txt": "891750adc539507c11278fb1372288e02fb3b818400de4b0389d63450ba2d1b8",
+    "fr-BE/verify.txt": "02bd29c4b1476bb66f527542d36cbe137bddb291a6f76afd8d659b3251ca6880",
     "fr-FR/categories.json": "aaabbd20cb736120bb95253d0520ba17248bd22334820ccf8badf1456c51032d",
-    "fr-FR/discovery.json": "8671a73665adb345c8d53870b998c28b7bf067510122fcbd0624ed72d65e827f",
+    "fr-FR/discovery.json": "c95254ed3d98027f2e0a66735df9dde392a5b90e14d19402039f3bf3fb9e3747",
     "fr-FR/proper-nouns.json": "b2b6b74e6ef9b162550c0f29fc5e20a739dabecd903b2aff3faff8bbdcb1d26e",
-    "fr-FR/verify.txt": "7035c474c70a08eca612e621ac82faf283af431b23b1436dee6be6d0ab3d3c2b"
+    "fr-FR/verify.txt": "cfea078ee3a7b6621f6a9957c8787c8c4c75886d35947017a906e7e8a3a3dea5"
   },
   "release_asset_checksums": {
     "en-US.categories.json": "4c3ff009316434546287629765178750ccbea1c8cf7b1f8f6c565cd21e248526",
-    "en-US.discovery.json": "5e9b421cd4a18a0e2759410bc366353292eda49bb126af9a2111b146a5d673b1",
+    "en-US.discovery.json": "c778f83db1fa05362f924977a895f8f85dc8cbbaf0234a2a9497188a501bf166",
     "en-US.proper-nouns.json": "8c6e30ce942c6e6a12948e6610d9d75714d929fbd29543ff7a11cf2fa7fd2048",
-    "en-US.verify.txt": "525c427e2bff25b7640a7b7d9009d8b0cc8df1fd6060d9d3c65c52b2d9c50f2c",
+    "en-US.verify.txt": "52e564f1e63ca8af77ec57b60e40950133bbe5eae23695405438b59b36079084",
     "fr-BE.categories.json": "25092ef4b449bf41e5d1ec35b2954da4ab0e9d077b01181d5bfef0024acc33d6",
-    "fr-BE.discovery.json": "7442e0ea30018791a10a0284b4a0090876e4730fbfc8777c7318fd8797ddf95a",
+    "fr-BE.discovery.json": "ba4aeb4c17f2b0307905fcb4c3bb8ac60b98054ab7da2b08451e14e4919ae1ee",
     "fr-BE.proper-nouns.json": "d61f4c91c9cfcf1b3991647ca8979fc64125793f600b91e341ce9ac3119a9e0a",
-    "fr-BE.verify.txt": "891750adc539507c11278fb1372288e02fb3b818400de4b0389d63450ba2d1b8",
+    "fr-BE.verify.txt": "02bd29c4b1476bb66f527542d36cbe137bddb291a6f76afd8d659b3251ca6880",
     "fr-FR.categories.json": "aaabbd20cb736120bb95253d0520ba17248bd22334820ccf8badf1456c51032d",
-    "fr-FR.discovery.json": "8671a73665adb345c8d53870b998c28b7bf067510122fcbd0624ed72d65e827f",
+    "fr-FR.discovery.json": "c95254ed3d98027f2e0a66735df9dde392a5b90e14d19402039f3bf3fb9e3747",
     "fr-FR.proper-nouns.json": "b2b6b74e6ef9b162550c0f29fc5e20a739dabecd903b2aff3faff8bbdcb1d26e",
-    "fr-FR.verify.txt": "7035c474c70a08eca612e621ac82faf283af431b23b1436dee6be6d0ab3d3c2b"
+    "fr-FR.verify.txt": "cfea078ee3a7b6621f6a9957c8787c8c4c75886d35947017a906e7e8a3a3dea5"
   },
   "stats_by_locale": {
     "en-US": {
       "language": "en",
-      "discovery_count": 3007,
-      "verify_only_count": 4608,
-      "total_entries": 7615,
-      "unique_surface_forms": 6967,
+      "discovery_count": 5005,
+      "verify_only_count": 7512,
+      "total_entries": 12517,
+      "unique_surface_forms": 290857,
       "proper_nouns_count": 1650
     },
     "fr-BE": {
       "language": "fr",
-      "discovery_count": 2031,
-      "verify_only_count": 15656,
-      "total_entries": 17687,
-      "unique_surface_forms": 17162,
+      "discovery_count": 5029,
+      "verify_only_count": 51047,
+      "total_entries": 56076,
+      "unique_surface_forms": 394652,
       "proper_nouns_count": 1650
     },
     "fr-FR": {
       "language": "fr",
-      "discovery_count": 3003,
-      "verify_only_count": 22144,
-      "total_entries": 25147,
-      "unique_surface_forms": 24264,
+      "discovery_count": 5003,
+      "verify_only_count": 50949,
+      "total_entries": 55952,
+      "unique_surface_forms": 394344,
       "proper_nouns_count": 1650
     }
   }
